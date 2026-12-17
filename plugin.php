@@ -1,6 +1,6 @@
 <?php
 /**
- * TicketMind Support AI Agent osTicket Plugin
+ * S42 Assistant Support AI Agent osTicket Plugin
  * Copyright (C) 2025  Solve42 GmbH
  * Author: Eugen Massini <info@solve42.de>
  *
@@ -24,9 +24,9 @@ return [
   'id' => 'ticketmind:ost:signals',
   'version' => '1.2.0',
   'ost_version' => '1.10',
-  'name' => 'TicketMind Support AI Agent osTicket Plugin',
+  'name' => 'S42 Assistant Support AI Agent osTicket Plugin',
   'author' => 'Solve42 GmbH',
-  'description' => 'Plugin to forward ticket created and thread entry created signals from osTickets to TicketMind Support AI Agent',
+  'description' => 'Plugin to forward ticket created and thread entry created signals from osTickets to S42 Assistant Support AI Agent',
   'url' => 'https://github.com/solve42/ticketmind-ost-signals',
   'plugin' => 'TicketMindSignalsPlugin.php:TicketMindSignalsPlugin',
 ];

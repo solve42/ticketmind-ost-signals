@@ -1,6 +1,6 @@
 <?php
 /**
- * TicketMind Support AI Agent osTicket Plugin
+ * S42 Assistant Support AI Agent osTicket Plugin
  * Copyright (C) 2025  Solve42 GmbH
  * Author: Eugen Massini <info@solve42.de>
  *
@@ -117,7 +117,7 @@ class ConfigValues {
                 }
             }
         } catch (\Throwable $ex) {
-            error_log('TicketMind Config Error: ' . $ex->getMessage());
+            error_log('S42 Assistant Config Error: ' . $ex->getMessage());
         }
 
         return $field;

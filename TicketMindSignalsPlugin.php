@@ -1,6 +1,6 @@
 <?php
 /**
- * TicketMind Support AI Agent osTicket Plugin
+ * S42 Assistant Support AI Agent osTicket Plugin
  * Copyright (C) 2025  Solve42 GmbH
  * Author: Eugen Massini <info@solve42.de>
  *
@@ -58,22 +58,22 @@ class TicketMindSignalsPlugin extends \Plugin {
   }
 
   protected function logInfo($message): void {
-      $GLOBALS['ost']->logInfo('TicketMind Plugin', $message);
+      $GLOBALS['ost']->logInfo('S42 Assistant Plugin', $message);
   }
 
     protected function logDebug($message): void {
-        $GLOBALS['ost']->logDebug('TicketMind Plugin', $message);
+        $GLOBALS['ost']->logDebug('S42 Assistant Plugin', $message);
     }
 
     protected function logError($message): void {
-        $GLOBALS['ost']->logError('TicketMind Plugin', $message);
+        $GLOBALS['ost']->logError('S42 Assistant Plugin', $message);
     }
 
   /**
    * {@inheritDoc}
    */
   function bootstrap(): void {
-      //error_log('TicketMind OST Signals Plugin initialize');
+      //error_log('S42 Assistant OST Signals Plugin initialize');
       
       \Signal::connect('ticket.created',[$this, 'onTicketCreated']);
       \Signal::connect('threadentry.created', [$this, 'onThreadEntryCreated']);
@@ -86,7 +86,7 @@ class TicketMindSignalsPlugin extends \Plugin {
 
       \Signal::connect('ticket.view.more', [$this, 'onTicketViewMoreAddToRag'], 'Ticket');
 
-      error_log('TicketMind OST Signals Connected!');
+      error_log('S42 Assistant OST Signals Connected!');
   }
 
   private static function createRestApiClient(): RestApiClientPure {

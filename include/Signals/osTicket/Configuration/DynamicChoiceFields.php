@@ -1,6 +1,6 @@
 <?php
 /**
- * TicketMind Support AI Agent osTicket Plugin
+ * S42 Assistant Support AI Agent osTicket Plugin
  * Copyright (C) 2026 Solve42 GmbH
  * SPDX-License-Identifier: GPL-2.0-only
  */

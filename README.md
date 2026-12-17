@@ -1,11 +1,11 @@
-# TicketMind Support AI Agent
+# S42 Assistant Support AI Agent
 
-This plugin integrates osTicket with TicketMind's AI-powered support agent platform.
+This plugin integrates osTicket with S42 Assistant's AI-powered support agent platform.
 This platform enables osTicket for AI automation to answer customer questions and provide support.
 
 ## Overview
-The TicketMind Support AI Agent consists of the agent component. It receives tickets from osTicket via this plugin, which is provided in this repository.
-The ticketmind-ost-signals plugin forwards ticket creation and thread entry events from osTicket to the TicketMind AI Agent Backend for processing and response creation.
+The S42 Assistant Support AI Agent consists of the agent component. It receives tickets from osTicket via this plugin, which is provided in this repository.
+The ticketmind-ost-signals plugin forwards ticket creation and thread entry events from osTicket to the S42 Assistant AI Agent Backend for processing and response creation.
 
 For details, see the product page https://ticketmind.de. For a technical use case description, see the company page https://solve42.de/uc/ticketmind.html#start.
 Here we handle only the installation part of the plugin.
@@ -22,7 +22,7 @@ Here we handle only the installation part of the plugin.
   - `ext-curl` (HTTP client)
 
 ### Network requirements
-If you have restricted outbound HTTPS connectivity, you will need to open the firewall. You will be provided with the appropriate TicketMind API endpoints when signing up for the product.
+If you have restricted outbound HTTPS connectivity, you will need to open the firewall. You will be provided with the appropriate S42 Assistant API endpoints when signing up for the product.
 If you don't restrict outbound HTTPS connectivity, no further action is required.
 
 ## Maintainer releases
@@ -70,7 +70,7 @@ Ensure the following files and directories exist:
 - `ticketmind-ost-signals/TicketMindSignalsPlugin.php` - Main plugin class
 
 Now the ticketmind-ost-signals plugin can be installed. Go to the osTicket Admin Panel → Manage → Plugins → Add New.
-The TicketMind Support AI Agent osTicket Plugin should appear (see screenshot below).
+The S42 Assistant Support AI Agent osTicket Plugin should appear (see screenshot below).
 
 ![Check the plugin shows up](docs/assets/1-plugin-main.webp)
 
@@ -79,16 +79,16 @@ The TicketMind Support AI Agent osTicket Plugin should appear (see screenshot be
 Continue from the last step of the installation process. See the screenshot above.
 Install and enable the plugin. Add a new instance.
 
-Required parameters should be provided by TicketMind:
+Required parameters should be provided by S42 Assistant:
 
-1. **TicketMind Host URL**
-   - Enter the full URL of your TicketMind API endpoint
+1. **S42 Assistant Host URL**
+   - Enter the full URL of your S42 Assistant API endpoint
    - Example: `https://api.ticketmind.com/queue`
    - Must include protocol (https://)
 
 2. **API Key**
-   - Enter your TicketMind API authentication key
-   - Obtain this from your TicketMind account settings
+   - Enter your S42 Assistant API authentication key
+   - Obtain this from your S42 Assistant account settings
    - Keep this secure - it authenticates your osTicket instance
 
 3. **Include Content in Forwarded Messages**
@@ -98,7 +98,7 @@ Required parameters should be provided by TicketMind:
 
 4. **TLS CA / Self-Signed Cert Path**
    - Optional absolute path to a PEM certificate file on the osTicket server.
-   - Use this when the TicketMind endpoint uses a private CA or a self-signed certificate.
+   - Use this when the S42 Assistant endpoint uses a private CA or a self-signed certificate.
    - Example: `/etc/ssl/certs/ticketmind-selfsigned.pem`
 
 5. **Forward only tickets visible to agent**
@@ -110,7 +110,7 @@ Required parameters should be provided by TicketMind:
    - Leave the selection empty to forward tickets from every help topic.
 
 7. **Enable Forwarding**
-   - Otherwise, no data will be sent to TicketMind.
+   - Otherwise, no data will be sent to S42 Assistant.
 
 Save the instance. See also the screenshot below.
 
@@ -148,7 +148,7 @@ rm -f /var/www/osTicket/upload/include/plugins/.registry
    - The plugin should now appear
 
 ### API connection failures
-- Verify TicketMind Host URL is correct and accessible
+- Verify S42 Assistant Host URL is correct and accessible
 - Check API key validity
 - Ensure outbound HTTPS is not blocked by the firewall
 - Check osTicket system logs for errors.
@@ -172,7 +172,7 @@ define('LOG_LEVEL', LOG_DEBUG);
 - **osTicket System Logs**: Admin Panel → Dashboard → System Logs
 - **Apache Error Log**: `/var/log/apache2/osticket_error.log`
 - **PHP Error Log**: Check `phpinfo()` for error_log location
-- **Plugin-specific Logs**: Check for "TicketMind Plugin" entries in system logs
+- **Plugin-specific Logs**: Check for "S42 Assistant Plugin" entries in system logs
 
 ## Updating the plugin
 
@@ -203,7 +203,7 @@ rm -f /var/www/osTicket/upload/include/plugins/.registry
 
 ### 1. Disable plugin
 1. Navigate to **Admin Panel → Manage → Plugins**
-2. Click on **TicketMind Support AI Agent osTicket Plugin**
+2. Click on **S42 Assistant Support AI Agent osTicket Plugin**
 3. Set status to **Disabled**
 4. Click **Save Changes**
 
@@ -229,7 +229,7 @@ DELETE FROM ost_config WHERE namespace LIKE 'ticketmind%';
    - Protect configuration files containing sensitive data
 
 3. Network Security
-   - Whitelist outbound connections to TicketMind API endpoints in firewall rules
+   - Whitelist outbound connections to S42 Assistant API endpoints in firewall rules
 
 ## Support
 
@@ -250,5 +250,5 @@ When reporting issues, please include:
 This plugin is licensed under GPL-2.0-only. See `LICENSE.TXT` for details.
 
 <div style="text-align: center">
-TicketMind is provided by <a href="https://solve42.de" target="_blank">Solve42 GmbH</a>.
+S42 Assistant is provided by <a href="https://solve42.de" target="_blank">Solve42 GmbH</a>.
 </div>

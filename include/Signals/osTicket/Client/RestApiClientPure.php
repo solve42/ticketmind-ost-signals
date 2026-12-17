@@ -1,6 +1,6 @@
 <?php
 /**
- * TicketMind Support AI Agent osTicket Plugin
+ * S42 Assistant Support AI Agent osTicket Plugin
  * Copyright (C) 2025  Solve42 GmbH
  * Author: Eugen Massini <info@solve42.de>
  *
@@ -62,7 +62,7 @@ class RestApiClientPure
     private function sendRequest(string $url, array $payload): bool
     {
         if (!$this->isConfigured()) {
-            $this->logError('TicketMind Plugin not configured properly');
+            $this->logError('S42 Assistant Plugin not configured properly');
             return false;
         }
 
@@ -227,20 +227,20 @@ class RestApiClientPure
     {
         // In osTicket plugin context, $GLOBALS['ost'] may exist
         if (isset($GLOBALS['ost']) && is_object($GLOBALS['ost']) && method_exists($GLOBALS['ost'], 'logError')) {
-            $GLOBALS['ost']->logError('TicketMind Plugin RestApiClient', $message);
+            $GLOBALS['ost']->logError('S42 Assistant Plugin RestApiClient', $message);
             return;
         }
         // Fallback
-        error_log('[TicketMind] ' . $message);
+        error_log('[S42 Assistant] ' . $message);
     }
 
     private function logDebug(string $message): void
     {
         if (isset($GLOBALS['ost']) && is_object($GLOBALS['ost']) && method_exists($GLOBALS['ost'], 'logDebug')) {
-            $GLOBALS['ost']->logDebug('TicketMind Plugin RestApiClient', $message);
+            $GLOBALS['ost']->logDebug('S42 Assistant Plugin RestApiClient', $message);
             return;
         }
         // optional fallback:
-        // error_log('[TicketMind DEBUG] ' . $message);
+        // error_log('[S42 Assistant DEBUG] ' . $message);
     }
 }

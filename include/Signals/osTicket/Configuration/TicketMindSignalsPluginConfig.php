@@ -1,6 +1,6 @@
 <?php
 /**
- * TicketMind Support AI Agent osTicket Plugin
+ * S42 Assistant Support AI Agent osTicket Plugin
  * Copyright (C) 2025  Solve42 GmbH
  * Author: Eugen Massini <info@solve42.de>
  *
@@ -35,11 +35,11 @@ class TicketMindSignalsPluginConfig extends \PluginConfig implements \PluginCust
     public function getOptions() {
         return array(
             'section' => new \SectionBreakField(array(
-                'label' => __('TicketMind Settings'),
+                'label' => __('S42 Assistant Settings'),
             )),
             'ticketmind_api_url' => new \TextboxField(array(
-                'label' => __('TicketMind API URL'),
-                'hint' => __('The TicketMind API URL'),
+                'label' => __('S42 Assistant API URL'),
+                'hint' => __('The S42 Assistant API URL'),
                 'configuration' => [
                     'size' => 60,
                     'length' => 256,
