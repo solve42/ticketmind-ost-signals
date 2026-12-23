@@ -21,12 +21,12 @@
  */
 
 return [
-  'id' => 'ticketmind:ost:signals',
+  'id' => 's42assistant:ost:signals',
   'version' => '1.3.0',
   'ost_version' => '1.10',
   'name' => 'S42 Assistant Support AI Agent osTicket Plugin',
   'author' => 'Solve42 GmbH',
   'description' => 'Plugin to forward ticket created and thread entry created signals from osTickets to S42 Assistant Support AI Agent',
-  'url' => 'https://github.com/solve42/ticketmind-ost-signals',
-  'plugin' => 'TicketMindSignalsPlugin.php:TicketMindSignalsPlugin',
+  'url' => 'https://github.com/solve42/s42assistant-ost-signals',
+  'plugin' => 'S42AssistantSignalsPlugin.php:S42AssistantSignalsPlugin',
 ];

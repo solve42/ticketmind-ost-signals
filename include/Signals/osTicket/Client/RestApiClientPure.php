@@ -20,11 +20,11 @@
  *  SPDX-License-Identifier: GPL-2.0-only
  */
 
-namespace TicketMind\Plugin\Signals\osTicket\Client;
+namespace S42Assistant\Plugin\Signals\osTicket\Client;
 
 require_once(__DIR__ . '/../Configuration/ConfigValues.php');
 
-use TicketMind\Plugin\Signals\osTicket\Configuration\ConfigValues;
+use S42Assistant\Plugin\Signals\osTicket\Configuration\ConfigValues;
 
 class RestApiClientPure
 {
@@ -36,7 +36,7 @@ class RestApiClientPure
 
     public function __construct()
     {
-        $this->baseUrl = rtrim((string)ConfigValues::getTicketMindApiURL(), '/');
+        $this->baseUrl = rtrim((string)ConfigValues::getS42AssistantApiURL(), '/');
         $this->queueUrl = $this->baseUrl . '/v1/osticket/thread-entries/';
         $this->ragUrl = $this->baseUrl . '/v1/osticket/rag/';
         $this->apiKey = (string)ConfigValues::getApiKey();
@@ -75,7 +75,7 @@ class RestApiClientPure
         $headers = [
             'Content-Type: application/json',
             'Authorization: Token ' . $this->apiKey,
-            'User-Agent: TicketMind-OST-Signals/1.0',
+            'User-Agent: S42Assistant-OST-Signals/1.0',
         ];
 
         if (function_exists('curl_init')) {

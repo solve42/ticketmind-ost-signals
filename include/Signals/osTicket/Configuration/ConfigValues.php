@@ -20,12 +20,12 @@
  * SPDX-License-Identifier: GPL-2.0-only
  */
 
-namespace TicketMind\Plugin\Signals\osTicket\Configuration;
+namespace S42Assistant\Plugin\Signals\osTicket\Configuration;
 
 require_once(__DIR__ . '/ExtraBooleanField.php');
 
 class ConfigValues {
-    const TICKETMIND_API_URL = 'ticketmind_api_url';  // Example: https://ai.ticketmind.de/api
+    const S42ASSISTANT_API_URL = 's42assistant_api_url';  // Example: https://ai.s42assistant.de/api
     const API_KEY = 'api_key';
     const TLS_CA_FILE = 'tls_ca_file';
     const FORWARD_ENABLED = 'forward_enabled';
@@ -34,8 +34,8 @@ class ConfigValues {
     const RESPONSE_AGENT_ID = 'response_agent_id';
     const SELECTED_HELP_TOPIC_IDS = 'selected_help_topic_ids';
 
-    public static function getTicketMindApiURL(): ?string {
-        return rtrim(static::getTextboxValue(static::TICKETMIND_API_URL)?->getClean(), '/');
+    public static function getS42AssistantApiURL(): ?string {
+        return rtrim(static::getTextboxValue(static::S42ASSISTANT_API_URL)?->getClean(), '/');
     }
 
     public static function getApiKey(): ?string {
@@ -117,7 +117,7 @@ class ConfigValues {
     private static function getFormField(\FormField $field, string $name): \FormField {
         try {
             $plugin = \PluginManager::getInstance(
-                sprintf('plugins/%s', basename(\TicketMindSignalsPlugin::PLUGIN_DIR))
+                sprintf('plugins/%s', basename(\S42AssistantSignalsPlugin::PLUGIN_DIR))
             );
 
             if ($plugin instanceof \Plugin) {

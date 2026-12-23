@@ -5,7 +5,7 @@
  * SPDX-License-Identifier: GPL-2.0-only
  */
 
-namespace TicketMind\Plugin\Signals\osTicket\Configuration;
+namespace S42Assistant\Plugin\Signals\osTicket\Configuration;
 
 /**
  * Loads agent choices only when the configuration form needs to render them.

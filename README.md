@@ -1,13 +1,13 @@
-# S42 Assistant Support AI Agent
+# S42 Assistant - as an AI Support Agent for osTicket
 
 This plugin integrates osTicket with S42 Assistant's AI-powered support agent platform.
 This platform enables osTicket for AI automation to answer customer questions and provide support.
 
 ## Overview
 The S42 Assistant Support AI Agent consists of the agent component. It receives tickets from osTicket via this plugin, which is provided in this repository.
-The ticketmind-ost-signals plugin forwards ticket creation and thread entry events from osTicket to the S42 Assistant AI Agent Backend for processing and response creation.
+The s42assistant-ost-signals plugin forwards ticket creation and thread entry events from osTicket to the S42 Assistant AI Agent Backend for processing and response creation.
 
-For details, see the product page https://ticketmind.de. For a technical use case description, see the company page https://solve42.de/uc/ticketmind.html#start.
+For details, see the product page https://solve42.de/s42-assistant/. For a technical use case description, see the company page https://solve42.de/uc/s42assistant.html#start.
 Here we handle only the installation part of the plugin.
 
 ## System requirements
@@ -47,29 +47,25 @@ There are two options: A) downloading the latest release ZIP archive or B) cloni
 Choose the first option if you want the latest stable version and choose cloning if you want the latest changes.
 
 #### Option A: Download ZIP archive
-1. Download the latest release from GitHub: https://github.com/solve42/ticketmind-ost-signals/releases
+1. Download the latest release from GitHub: https://github.com/solve42/s42assistant-ost-signals/releases
 2. Extract to your osTicket plugins directory. Usually osTicket is installed under the `/var/www/osTicket` directory.
 
 ```bash
 cd /var/www/osTicket/upload/include/plugins
-unzip ticketmind-ost-signals.zip
-cd ticketmind-ost-signals
+unzip s42assistant-ost-signals.zip
+cd s42assistant-ost-signals
 ```
 
 #### Option B: Clone from repository
 To fetch the latest state:
 ```bash
 cd /var/www/osTicket/upload/include/plugins
-git clone https://github.com/solve42/ticketmind-ost-signals.git
-cd ticketmind-ost-signals
+git clone https://github.com/solve42/s42assistant-ost-signals.git
+cd s42assistant-ost-signals
 ```
 
 ### 2. Verify installation
-Ensure the following files and directories exist:
-- `ticketmind-ost-signals/plugin.php` - Plugin metadata file
-- `ticketmind-ost-signals/TicketMindSignalsPlugin.php` - Main plugin class
-
-Now the ticketmind-ost-signals plugin can be installed. Go to the osTicket Admin Panel → Manage → Plugins → Add New.
+Now the s42assistant-ost-signals plugin can be installed. Go to the osTicket Admin Panel → Manage → Plugins → Add New.
 The S42 Assistant Support AI Agent osTicket Plugin should appear (see screenshot below).
 
 ![Check the plugin shows up](docs/assets/1-plugin-main.webp)
@@ -83,7 +79,7 @@ Required parameters should be provided by S42 Assistant:
 
 1. **S42 Assistant Host URL**
    - Enter the full URL of your S42 Assistant API endpoint
-   - Example: `https://api.ticketmind.com/queue`
+   - Example: `https://api.s42assistant.com/queue`
    - Must include protocol (https://)
 
 2. **API Key**
@@ -99,7 +95,7 @@ Required parameters should be provided by S42 Assistant:
 4. **TLS CA / Self-Signed Cert Path**
    - Optional absolute path to a PEM certificate file on the osTicket server.
    - Use this when the S42 Assistant endpoint uses a private CA or a self-signed certificate.
-   - Example: `/etc/ssl/certs/ticketmind-selfsigned.pem`
+   - Example: `/etc/ssl/certs/s42assistant-selfsigned.pem`
 
 5. **Forward only tickets visible to agent**
    - Optional. Choose an agent to forward only tickets that agent can view.
@@ -107,7 +103,7 @@ Required parameters should be provided by S42 Assistant:
 
 6. **Response agent**
    - Optional. Choose the AI agent that posts proposed responses as internal notes, or select **No response agent** to disable double-click copying.
-   - On initial setup, the form proposes an agent only if exactly one agent name contains `TicketMind`, `Ticket Agent`, or `AI Agent`. A saved **No response agent** selection is preserved.
+   - On initial setup, the form proposes an agent only if exactly one agent name is `S42 Assistant`, `Ticket Agent`, or `AI Agent`. A saved **No response agent** selection is preserved.
    - On an open ticket, double-click one of that agent’s internal notes to copy its current content into the reply editor, including after editing the note without reloading. Eligibility follows the original author, even when another agent edits the note. Formatting is preserved when the reply editor uses rich text; plain-text replies retain line breaks. You can use the same agent as the forwarding filter agent or choose a different one.
 
 7. **Forward only selected help topics**
@@ -130,12 +126,12 @@ Requires Bash and `zip`. Run the same build script used by GitHub Actions:
 ```bash
 bash scripts/packzip.sh
 # Or choose an output path (relative to your current directory):
-bash scripts/packzip.sh /tmp/ticketmind-signals.zip
+bash scripts/packzip.sh /tmp/s42assistant-signals.zip
 ```
 
 By default, the archive is created in the repository root as `<repository>.zip`. GitHub Actions supplies its own versioned filename. Each build replaces the output with a fresh archive. Development files, documentation, local tooling configuration, and existing ZIP archives are excluded.
 
-All files are packaged inside a top-level `ticketmind-ost-signals/` directory, ready to extract into osTicket's `include/plugins/` directory.
+All files are packaged inside a top-level `s42assistant-ost-signals/` directory, ready to extract into osTicket's `include/plugins/` directory.
 
 ## Troubleshooting
 
@@ -145,7 +141,7 @@ The plugin doesn't appear in the admin panel.
 1. **Set Correct Permissions**
 ```bash
 # Navigate to plugin directory
-cd /var/www/osTicket/upload/include/plugins/ticketmind-ost-signals
+cd /var/www/osTicket/upload/include/plugins/s42assistant-ost-signals
 
 # Set appropriate ownership (adjust user/group as needed)
 chown -R www-data:www-data .
@@ -199,12 +195,12 @@ define('LOG_LEVEL', LOG_DEBUG);
 ### 1. Backup current installation
 ```bash
 cd /var/www/osTicket/upload/include/plugins
-cp -r ticketmind-ost-signals ticketmind-ost-signals.backup
+cp -r s42assistant-ost-signals s42assistant-ost-signals.backup
 ```
 
 ### 2. Update files
 ```bash
-cd ticketmind-ost-signals
+cd s42assistant-ost-signals
 git pull origin main
 # Or extract new version from ZIP
 ```
@@ -231,14 +227,14 @@ rm -f /var/www/osTicket/upload/include/plugins/.registry
 1. Click **Delete** in the plugin management interface
 2. Or manually remove files:
 ```bash
-rm -rf /var/www/osTicket/upload/include/plugins/ticketmind-ost-signals
+rm -rf /var/www/osTicket/upload/include/plugins/s42assistant-ost-signals
 ```
 
 ### 3. Clean database (optional)
 ```sql
 -- Remove plugin configuration from database
-DELETE FROM ost_plugin WHERE id = 'ticketmind:ost:signals';
-DELETE FROM ost_config WHERE namespace LIKE 'ticketmind%';
+DELETE FROM ost_plugin WHERE id = 's42assistant:ost:signals';
+DELETE FROM ost_config WHERE namespace LIKE 's42assistant%';
 ```
 
 ## Security considerations
@@ -254,7 +250,7 @@ DELETE FROM ost_config WHERE namespace LIKE 'ticketmind%';
 ## Support
 
 ### Getting help
-- **GitHub Issues**: https://github.com/solve42/ticketmind-ost-signals/issues
+- **GitHub Issues**: https://github.com/solve42/s42assistant-ost-signals/issues
 - **Logs**: Always check system and error logs first
 
 

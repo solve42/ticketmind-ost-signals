@@ -20,7 +20,7 @@
  *  SPDX-License-Identifier: GPL-2.0-only
  */
 
-namespace TicketMind\Plugin\Signals\osTicket\Configuration;
+namespace S42Assistant\Plugin\Signals\osTicket\Configuration;
 
 require_once(INCLUDE_DIR . 'class.plugin.php');
 require_once(INCLUDE_DIR . 'class.translation.php');
@@ -31,13 +31,13 @@ require_once(__DIR__ . '/ExtraBooleanField.php');
 require_once(__DIR__ . '/DynamicChoiceFields.php');
 
 
-class TicketMindSignalsPluginConfig extends \PluginConfig implements \PluginCustomConfig {
+class S42AssistantSignalsPluginConfig extends \PluginConfig implements \PluginCustomConfig {
     public function getOptions() {
         return array(
             'section' => new \SectionBreakField(array(
                 'label' => __('S42 Assistant Settings'),
             )),
-            'ticketmind_api_url' => new \TextboxField(array(
+            's42assistant_api_url' => new \TextboxField(array(
                 'label' => __('S42 Assistant API URL'),
                 'hint' => __('The S42 Assistant API URL'),
                 'configuration' => [
@@ -70,7 +70,7 @@ class TicketMindSignalsPluginConfig extends \PluginConfig implements \PluginCust
                 'label' => __('Response agent'),
                 'default' => '',
                 'required' => false,
-                'hint' => __('Optional. Select an agent to enable double-clicking their internal notes in an open ticket to copy the content into the reply editor. Select No response agent to disable this action. On initial setup, a single agent whose name contains TicketMind, Ticket Agent, or AI Agent is proposed. You can use the same agent as the forwarding filter agent or choose a different one.'),
+                'hint' => __('Optional. Select an agent to enable double-clicking their internal notes in an open ticket to copy the content into the reply editor. Select No response agent to disable this action. On initial setup, a single agent whose name contains "S42 Assistant", "Ticket Agent", or "AI Agent" is proposed. You can use the same agent as the forwarding filter agent or choose a different one.'),
             )),
             'selected_help_topic_ids' => new HelpTopicChoiceField(array(
                 'label' => __('Forward only selected help topics'),
@@ -97,7 +97,7 @@ class TicketMindSignalsPluginConfig extends \PluginConfig implements \PluginCust
     {
         $options = [];
         $form = $this->getForm();
-        include \TicketMindSignalsPlugin::PLUGIN_DIR . '/templates/configuration-form.tmpl.php';
+        include \S42AssistantSignalsPlugin::PLUGIN_DIR . '/templates/configuration-form.tmpl.php';
     }
 
     /**
@@ -121,7 +121,7 @@ class TicketMindSignalsPluginConfig extends \PluginConfig implements \PluginCust
     }
 
     /**
-     * Return the single agent whose name looks like a TicketMind/AI agent.
+     * Return the single agent whose name looks like a S42 Assistant/AI agent.
      */
     private function getSuggestedResponseAgentId(): ?int {
         global $cfg;
@@ -131,7 +131,7 @@ class TicketMindSignalsPluginConfig extends \PluginConfig implements \PluginCust
 
         $matches = array();
         foreach (\Staff::getStaffMembers() as $agentId => $agentName) {
-            if (preg_match('/ticketmind|ticket\\s+agent|ai\\s+agent/i', (string) $agentName)) {
+            if (preg_match('/s42\\s+assistant|ticket\\s+agent|ai\\s+agent/i', (string) $agentName)) {
                 $matches[] = (int) $agentId;
             }
         }

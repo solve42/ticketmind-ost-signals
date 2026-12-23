@@ -20,7 +20,7 @@
  *  SPDX-License-Identifier: GPL-2.0-only
  */
 
-namespace TicketMind\Plugin\Signals\osTicket\Configuration;
+namespace S42Assistant\Plugin\Signals\osTicket\Configuration;
 
 require_once(INCLUDE_DIR . 'class.forms.php');
 

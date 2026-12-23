@@ -3,7 +3,7 @@
 # Usage: bash scripts/packzip.sh [output.zip]
 set -euo pipefail
 
-PLUGIN_DIR="ticketmind-ost-signals"
+PLUGIN_DIR="s42assistant-ost-signals"
 
 if [[ $# -gt 1 || ${1:-} == --help || ${1:-} == -h ]]; then
   echo "Usage: bash scripts/packzip.sh [output.zip]"
@@ -17,7 +17,7 @@ REPO_ROOT="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)"
 if [[ $# -eq 1 ]]; then
   ZIP_PATH="$1"
 else
-  ZIP_PATH="${REPO_ROOT}/${REPO_ROOT##*/}.zip"
+  ZIP_PATH="${REPO_ROOT}/${PLUGIN_DIR}.zip"
 fi
 
 case "$ZIP_PATH" in

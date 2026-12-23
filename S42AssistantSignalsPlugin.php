@@ -23,15 +23,15 @@
 
 require_once(INCLUDE_DIR . 'class.plugin.php');
 require_once(INCLUDE_DIR . 'class.thread.php');
-require_once(__DIR__ . '/include/Signals/osTicket/Configuration/TicketMindSignalsPluginConfig.php');
+require_once(__DIR__ . '/include/Signals/osTicket/Configuration/S42AssistantSignalsPluginConfig.php');
 require_once(__DIR__ . '/include/Signals/osTicket/Configuration/ConfigValues.php');
 require_once(__DIR__ . '/include/Signals/osTicket/Client/RestApiClient.php');
 require_once(__DIR__ . '/include/Signals/osTicket/Client/RestApiClientPure.php');
 
-use TicketMind\Plugin\Signals\osTicket\Client\RestApiClient;
-use TicketMind\Plugin\Signals\osTicket\Client\RestApiClientPure;
-use TicketMind\Plugin\Signals\osTicket\Configuration\ConfigValues;
-use TicketMind\Plugin\Signals\osTicket\Configuration\TicketMindSignalsPluginConfig;
+use S42Assistant\Plugin\Signals\osTicket\Client\RestApiClient;
+use S42Assistant\Plugin\Signals\osTicket\Client\RestApiClientPure;
+use S42Assistant\Plugin\Signals\osTicket\Configuration\ConfigValues;
+use S42Assistant\Plugin\Signals\osTicket\Configuration\S42AssistantSignalsPluginConfig;
 
 /**
  * Entry point class to the plugin.
@@ -39,12 +39,12 @@ use TicketMind\Plugin\Signals\osTicket\Configuration\TicketMindSignalsPluginConf
  * @property array $ht
  *   A cached version of the plugin's configuration taken from the database.
  */
-class TicketMindSignalsPlugin extends \Plugin {
+class S42AssistantSignalsPlugin extends \Plugin {
 
   /**
    * {@inheritDoc}
    */
-  public $config_class = \TicketMind\Plugin\Signals\osTicket\Configuration\TicketMindSignalsPluginConfig::class;
+  public $config_class = \S42Assistant\Plugin\Signals\osTicket\Configuration\S42AssistantSignalsPluginConfig::class;
 
   /**
    * The plugin directory path.
@@ -80,7 +80,7 @@ class TicketMindSignalsPlugin extends \Plugin {
 
       \Signal::connect('ajax.scp', function ($dispatcher) {
           $dispatcher->append(
-              url_post('^/ticketmind/rag/(?P<id>\d+)/submit$', [$this, 'ajaxAddToRag'])
+              url_post('^/osticket/rag/(?P<id>\d+)/submit$', [$this, 'ajaxAddToRag'])
           );
       });
 
@@ -365,7 +365,7 @@ class TicketMindSignalsPlugin extends \Plugin {
             link.data("tmBusy", true);
             var id = link.data("ticket-id");
             $.ajax({
-                url: "ajax.php/ticketmind/rag/" + id + "/submit",
+                url: "ajax.php/s42assistant/rag/" + id + "/submit",
                 type: "POST",
                 data: { csrf_token: tmCsrfToken() },
                 success: function () { window.location.reload(); },
